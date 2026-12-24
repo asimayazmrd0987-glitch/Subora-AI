@@ -1,0 +1,8 @@
+.venv/
+*.pyc
+__pycache__/
+runtime/
+models/
+Output/
+*.exe
+*.zip
