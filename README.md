@@ -32,7 +32,7 @@ Automatic captions can be wrong. Tiny is optimized for modest CPUs. Try Base or 
 
 ## Source edition
 
-Install 64-bit Python 3.11 with the Windows py launcher. Run **Setup.bat** once with internet access. It creates a private environment and downloads Tiny and Urdu into the user model folder. Use **Start.bat** afterwards. The portable edition skips setup. Keep runtime, models, personal media and generated files out of Git.
+Install 64-bit Python 3.11 with the Windows py launcher link: [link](https://www.python.org/ftp/python/3.11.9/). Run **Setup.bat** once with internet access. It creates a private environment and downloads Tiny and Urdu into the user model folder. Use **Start.bat** afterwards. The portable edition skips setup. Keep runtime, models, personal media and generated files out of Git.
 
 - main.py implements the PySide6 screens, overlay, hotkeys, tray and library.
 - engine.py uses PyAudioWPatch WASAPI loopback, soxr, PyAV/FFmpeg, Silero VAD, faster-whisper, SentencePiece and CTranslate2. No local web server is needed.
