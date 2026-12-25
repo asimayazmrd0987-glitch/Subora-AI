@@ -39,6 +39,15 @@ class Checks(unittest.TestCase):
         self.assertTrue(w.overlay.isVisible())
         w.toggle()
         self.assertFalse(w.overlay.isVisible())
+        w.run("Live", lambda stop: stop.wait(1))
+        self.assertEqual(w.livebtn.text(), "Live session active")
+        self.assertFalse(w.livebtn.isEnabled())
+        w.stop()
+        w.worker.join(2)
+        self.assertFalse(w.worker.is_alive())
+        a.processEvents()
+        self.assertEqual(w.livebtn.text(), "Start listening")
+        self.assertTrue(w.livebtn.isEnabled())
         if "TEST_MEDIA" in os.environ:
             errors = []
             w.bus.error.disconnect()

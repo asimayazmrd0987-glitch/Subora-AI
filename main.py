@@ -261,7 +261,7 @@ class Window(QMainWindow):
         home.addStretch()
         l = self.page(
             "Live subtitles",
-            "This captures all sounds on the selected output, including calls and alerts. No microphone is used.",
+            "This captures all sounds on the selected output, including calls and alerts. No microphone is used. Saved live timestamps are relative to capture, not video playback. For video timing, use Generate subtitle files.",
         )
         self.device = combo(["Default output"])
         self.device.setMinimumWidth(220)
@@ -338,7 +338,7 @@ class Window(QMainWindow):
         self.reload()
         m = self.page(
             "AI models",
-            "Tiny is the fastest CPU option. Larger speech models need more memory. Urdu output uses the separate OPUS-MT model.",
+            "Tiny is fastest on CPU but may make more errors. Larger speech models can improve quality but need more memory. Review captions and translations. Urdu output uses the separate OPUS-MT model.",
         )
         self.models = QListWidget()
         self.models.setMinimumHeight(255)
@@ -505,6 +505,7 @@ class Window(QMainWindow):
         if self.task:
             return
         self.task = kind
+        self.livebtn.setText("Live session active" if kind == "Live" else "Start listening")
         self.halt = Event()
         self.progress.setValue(0)
         self.status.setText(kind + "   •   Preparing…")
@@ -542,6 +543,7 @@ class Window(QMainWindow):
 
     def finish(self, msg):
         self.task = None
+        self.livebtn.setText("Start listening")
         self.status.setText(msg)
         self.cancel.setEnabled(False)
         self.overlay.hide()
